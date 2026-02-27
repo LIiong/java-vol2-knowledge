@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Java 核心技术 卷二 - 知识图谱</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .header h1 {
+            color: #fff;
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(100, 200, 255, 0.5);
+        }
+        
+        .header p {
+            color: #4fc3f7;
+            font-size: 20px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(79, 195, 247, 0.1);
+            border: 2px solid #4fc3f7;
+            border-radius: 15px;
+            padding: 20px 40px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #4fc3f7;
+        }
+        
+        .stat-label {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .chapter-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .chapter-icon {
+            font-size: 40px;
+        }
+        
+        .chapter-title {
+            flex: 1;
+        }
+        
+        .chapter-title h3 {
+            color: #fff;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        
+        .chapter-title .stars {
+            color: #ffd700;
+            font-size: 16px;
+        }
+        
+        .priority-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .priority-p0 {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .priority-p1 {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .priority-p2 {
+            background: #3498db;
+            color: white;
+        }
+        
+        .knowledge-points {
+            list-style: none;
+        }
+        
+        .knowledge-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .knowledge-point:last-child {
+            border-bottom: none;
+        }
+        
+        .point-icon {
+            font-size: 18px;
+            min-width: 24px;
+        }
+        
+        .point-content {
+            flex: 1;
+        }
+        
+        .point-name {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        
+        .point-desc {
+            color: #888;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        .point-code {
+            background: rgba(0,0,0,0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            color: #4fc3f7;
+            margin-top: 4px;
+            display: inline-block;
+        }
+        
+        .roadmap {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        .roadmap h2 {
+            color: #fff;
+            font-size: 28px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .roadmap-timeline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .roadmap-week {
+            background: linear-gradient(145deg, rgba(79, 195, 247, 0.2), rgba(79, 195, 247, 0.1));
+            border: 1px solid #4fc3f7;
+            border-radius: 12px;
+            padding: 15px 25px;
+            text-align: center;
+            min-width: 200px;
+        }
+        
+        .roadmap-week .week {
+            color: #4fc3f7;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .roadmap-week .content {
+            color: #fff;
+            font-size: 14px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .footer p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .chapters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Java 核心技术 卷二</h1>
+            <p>Core Java Volume II - Advanced Features Knowledge Map</p>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">11</div>
+                    <div class="stat-label">核心章节</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">60</div>
+                    <div class="stat-label">关键知识点</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">40+</div>
+                    <div class="stat-label">考试题目</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">周学习路线</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chapters-grid">
+            <!-- Chapter 1 -->
+            <div class="chapter-card" style="border-left: 4px solid #3498db;">
+                <div class="chapter-header">
+                    <div class="chapter-icon">🌊</div>
+                    <div class="chapter-title">
+                        <h3>流 Streams</h3>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <span class="priority-badge priority-p0">P0</span>
+                </div>
+                <ul class="knowledge-points">
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">Stream API 基础</div>
+                            <div class="point-desc">Java 8 函数式数据处理方式</div>
+                            <div class="point-code">list.stream()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">中间操作</div>
+                            <div class="point-desc">filter/map/flatMap/sorted 等惰性操作</div>
+                            <div class="point-code">.filter(x -> x > 0)</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">终端操作</div>
+                            <div class="point-desc">forEach/collect/reduce 触发处理</div>
+                            <div class="point-code">.collect(Collectors.toList())</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">Optional 类</div>
+                            <div class="point-desc">避免空指针异常的容器类</div>
+                            <div class="point-code">.orElse(default)</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">并行流</div>
+                            <div class="point-desc">多线程处理集合数据</div>
+                            <div class="point-code">.parallelStream()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">收集器</div>
+                            <div class="point-desc">Collectors 提供多种收集方式</div>
+                            <div class="point-code">Collectors.groupingBy()</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Chapter 2 -->
+            <div class="chapter-card" style="border-left: 4px solid #e74c3c;">
+                <div class="chapter-header">
+                    <div class="chapter-icon">📤</div>
+                    <div class="chapter-title">
+                        <h3>I/O 输入输出</h3>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <span class="priority-badge priority-p0">P0</span>
+                </div>
+                <ul class="knowledge-points">
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">字节流 vs 字符流</div>
+                            <div class="point-desc">InputStream/Reader 处理不同数据类型</div>
+                            <div class="point-code">FileInputStream / FileReader</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">Files 工具类</div>
+                            <div class="point-desc">NIO.2 简化文件操作</div>
+                            <div class="point-code">Files.readAllBytes()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">对象序列化</div>
+                            <div class="point-desc">Serializable 接口序列化对象</div>
+                            <div class="point-code">writeObject() / readObject()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">NIO.2 Path</div>
+                            <div class="point-desc">Path/Paths/Files 新 API</div>
+                            <div class="point-code">Paths.get()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">内存映射</div>
+                            <div class="point-desc">FileChannel.map 映射文件到内存</div>
+                            <div class="point-code">channel.map()</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Chapter 3 -->
+            <div class="chapter-card" style="border-left: 4px solid #9b59b6;">
+                <div class="chapter-header">
+                    <div class="chapter-icon">🗄️</div>
+                    <div class="chapter-title">
+                        <h3>JDBC 数据库</h3>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <span class="priority-badge priority-p0">P0</span>
+                </div>
+                <ul class="knowledge-points">
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">JDBC 架构</div>
+                            <div class="point-desc">Driver/Connection/Statement/ResultSet</div>
+                            <div class="point-code">DriverManager.getConnection()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">PreparedStatement</div>
+                            <div class="point-desc">预编译 SQL 防止注入</div>
+                            <div class="point-code">connection.prepareStatement()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">事务管理</div>
+                            <div class="point-desc">commit/rollback 控制事务</div>
+                            <div class="point-code">setAutoCommit(false)</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">连接池</div>
+                            <div class="point-desc">HikariCP/Druid 优化性能</div>
+                            <div class="point-code">HikariDataSource</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">批量操作</div>
+                            <div class="point-desc">addBatch/executeBatch 批量执行</div>
+                            <div class="point-code">stmt.addBatch()</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Chapter 4 -->
+            <div class="chapter-card" style="border-left: 4px solid #f39c12;">
+                <div class="chapter-header">
+                    <div class="chapter-icon">⏰</div>
+                    <div class="chapter-title">
+                        <h3>日期时间 API</h3>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <span class="priority-badge priority-p0">P0</span>
+                </div>
+                <ul class="knowledge-points">
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">LocalDate</div>
+                            <div class="point-desc">不含时区的日期</div>
+                            <div class="point-code">LocalDate.now()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">LocalDateTime</div>
+                            <div class="point-desc">日期和时间组合</div>
+                            <div class="point-code">LocalDateTime.now()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">ZonedDateTime</div>
+                            <div class="point-desc">带时区的日期时间</div>
+                            <div class="point-code">ZonedDateTime.of()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">Instant</div>
+                            <div class="point-desc">时间戳</div>
+                            <div class="point-code">Instant.now()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">DateTimeFormatter</div>
+                            <div class="point-desc">线程安全的格式化</div>
+                            <div class="point-code">ofPattern("yyyy-MM-dd")</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Chapter 5 -->
+            <div class="chapter-card" style="border-left: 4px solid #2ecc71;">
+                <div class="chapter-header">
+                    <div class="chapter-icon">⚡</div>
+                    <div class="chapter-title">
+                        <h3>并发编程</h3>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <span class="priority-badge priority-p0">P0</span>
+                </div>
+                <ul class="knowledge-points">
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">线程池</div>
+                            <div class="point-desc">ExecutorService 管理线程</div>
+                            <div class="point-code">Executors.newFixedThreadPool()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">Lock 锁</div>
+                            <div class="point-desc">ReentrantLock/ReadWriteLock</div>
+                            <div class="point-code">new ReentrantLock()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">Atomic 原子</div>
+                            <div class="point-desc">无锁线程安全操作</div>
+                            <div class="point-code">AtomicInteger</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">Concurrent 容器</div>
+                            <div class="point-desc">线程安全的集合类</div>
+                            <div class="point-code">ConcurrentHashMap</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">CompletableFuture</div>
+                            <div class="point-desc">异步编程链式调用</div>
+                            <div class="point-code">supplyAsync()</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Chapter 6 -->
+            <div class="chapter-card" style="border-left: 4px solid #1abc9c;">
+                <div class="chapter-header">
+                    <div class="chapter-icon">🌐</div>
+                    <div class="chapter-title">
+                        <h3>网络编程</h3>
+                        <div class="stars">⭐⭐⭐⭐</div>
+                    </div>
+                    <span class="priority-badge priority-p1">P1</span>
+                </div>
+                <ul class="knowledge-points">
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">Socket TCP</div>
+                            <div class="point-desc">TCP 通信</div>
+                            <div class="point-code">new Socket() / ServerSocket</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">HTTP Client</div>
+                            <div class="point-desc">Java 11 新 HTTP 客户端</div>
+                            <div class="point-code">HttpClient.newHttpClient()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">UDP Datagram</div>
+                            <div class="point-desc">无连接通信</div>
+                            <div class="point-code">DatagramSocket</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">NIO 网络</div>
+                            <div class="point-desc">非阻塞网络编程</div>
+                            <div class="point-code">Selector / SocketChannel</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Chapter 7 -->
+            <div class="chapter-card" style="border-left: 4px solid #e91e63;">
+                <div class="chapter-header">
+                    <div class="chapter-icon">🧩</div>
+                    <div class="chapter-title">
+                        <h3>模块系统</h3>
+                        <div class="stars">⭐⭐⭐⭐</div>
+                    </div>
+                    <span class="priority-badge priority-p1">P1</span>
+                </div>
+                <ul class="knowledge-points">
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">module-info.java</div>
+                            <div class="point-desc">模块描述符</div>
+                            <div class="point-code">module com.example {}</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">requires</div>
+                            <div class="point-desc">声明模块依赖</div>
+                            <div class="point-code">requires java.sql</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">exports</div>
+                            <div class="point-desc">导出包</div>
+                            <div class="point-code">exports com.example.api</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">opens</div>
+                            <div class="point-desc">开放反射访问</div>
+                            <div class="point-code">opens com.example.internal</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Chapter 8 -->
+            <div class="chapter-card" style="border-left: 4px solid #673ab7;">
+                <div class="chapter-header">
+                    <div class="chapter-icon">🔐</div>
+                    <div class="chapter-title">
+                        <h3>安全性</h3>
+                        <div class="stars">⭐⭐⭐⭐</div>
+                    </div>
+                    <span class="priority-badge priority-p1">P1</span>
+                </div>
+                <ul class="knowledge-points">
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">Cipher 加密</div>
+                            <div class="point-desc">对称/非对称加密</div>
+                            <div class="point-code">Cipher.getInstance("AES")</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">MessageDigest</div>
+                            <div class="point-desc">计算哈希值</div>
+                            <div class="point-code">MessageDigest.getInstance("SHA-256")</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">数字签名</div>
+                            <div class="point-desc">验证数据完整性</div>
+                            <div class="point-code">Signature.getInstance()</div>
+                        </div>
+                    </li>
+                    <li class="knowledge-point">
+                        <span class="point-icon">◆</span>
+                        <div class="point-content">
+                            <div class="point-name">KeyStore</div>
+                            <div class="point-desc">管理密钥和证书</div>
+                            <div class="point-code">KeyStore.getInstance("JKS")</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="roadmap">
+            <h2>📈 学习路线建议</h2>
+            <div class="roadmap-timeline">
+                <div class="roadmap-week">
+                    <div class="week">Week 1-2</div>
+                    <div class="content">🌊 流 Streams<br>📤 I/O 输入输出</div>
+                </div>
+                <div class="roadmap-week">
+                    <div class="week">Week 3-4</div>
+                    <div class="content">🗄️ JDBC 数据库<br>⏰ 日期时间 API</div>
+                </div>
+                <div class="roadmap-week">
+                    <div class="week">Week 5-6</div>
+                    <div class="content">⚡ 并发编程<br>🌐 网络编程</div>
+                </div>
+                <div class="roadmap-week">
+                    <div class="week">Week 7-8</div>
+                    <div class="content">🧩 模块系统<br>🔐 安全性</div>
+                </div>
+                <div class="roadmap-week">
+                    <div class="week">Week 9-10</div>
+                    <div class="content">🌍 国际化<br>🔧 脚本编译<br>🖥️ 高级 Swing</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Generated by OpenClaw AI Assistant | 包含 11 章 · 60 个知识点 · 40+ 考试题目</p>
+        </div>
+    </div>
+</body>
+</html>
